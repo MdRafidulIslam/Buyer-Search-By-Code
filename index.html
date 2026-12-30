@@ -1,0 +1,60 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Buyer Code Search</title>
+<meta name="claude:search" content="A buyer code lookup styled as a garment hang tag on a deep indigo background. Type a customer number or company name, copy the result, or browse the full list by first letter.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#1d2a6d;--deep:#141d50;--on:#fff;--soft:#c3cbf5;--tag:#fff;--ink:#141d50;--mute:#5a6390;--thread:#ffc531;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#10163a;--deep:#0a0e28;--tag:#e9ecfb;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#10163a;--deep:#0a0e28;--tag:#e9ecfb;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:inherit}
+body{margin:0;min-height:100vh;background:repeating-linear-gradient(45deg,transparent 0 3px,rgba(255,255,255,.035) 3px 4px),var(--bg);color:var(--on);font:16px/1.5 "Bricolage Grotesque",system-ui,sans-serif}
+main{max-width:46rem;margin:auto;padding:3rem 1rem}
+h1{font-size:clamp(2.6rem,10vw,4.6rem);line-height:.95;font-weight:800;margin:0 0 .75rem;letter-spacing:-.02em}
+p{margin:0;color:var(--soft)}
+input{width:100%;margin:1.75rem 0;font:800 1.5rem "Bricolage Grotesque",system-ui,sans-serif;padding:1rem 1.4rem;border:0;border-radius:99px;background:var(--tag);color:var(--ink)}
+input:focus-visible,button:focus-visible{outline:3px solid var(--thread);outline-offset:3px}
+#tag{position:relative;background:var(--tag);color:var(--ink);padding:3.2rem 1.5rem 1.5rem;clip-path:polygon(2rem 0,calc(100% - 2rem) 0,100% 2rem,100% 100%,0 100%,0 2rem)}
+#tag:before{content:"";position:absolute;top:1rem;left:calc(50% - .6rem);width:1.2rem;height:1.2rem;border-radius:50%;background:var(--bg)}
+#tag div{border-top:3px dashed var(--thread);padding-top:1rem}
+#code{font-weight:500;color:var(--mute);font-variant-numeric:tabular-nums}
+#name{font-size:clamp(1.7rem,6vw,2.7rem);font-weight:800;line-height:1.1;margin:.3rem 0 1rem;overflow-wrap:anywhere;min-height:2.2em}
+button{font:inherit;cursor:pointer;border:0;color:inherit;background:none}
+#copy{background:var(--thread);color:#141d50;font-weight:800;border-radius:99px;padding:.6rem 1.4rem}
+#az{display:flex;flex-wrap:wrap;gap:.3rem;margin:2rem 0 1rem}
+#az button{min-width:2.3rem;height:2.3rem;border-radius:99px;background:var(--deep)}
+#az button[aria-pressed=true]{background:var(--thread);color:#141d50;font-weight:800}
+#list button{display:flex;gap:1rem;width:100%;text-align:left;padding:.75rem .5rem;border-bottom:1px solid rgba(255,255,255,.16)}
+#list button:hover{background:var(--deep)}
+#list span{flex:none;width:6.8rem;color:var(--thread);font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+</style></head><body><main>
+<h1>Buyer code search</h1><p id="total"></p>
+<input id="q" type="search" aria-label="Customer number or company name" placeholder="Number or company name" autocomplete="off">
+<section id="tag" aria-live="polite"><div><span id="code"></span><p id="name" style="color:inherit"></p><button id="copy" type="button">Copy name</button></div></section>
+<nav id="az" aria-label="Browse by first letter"></nav><p id="count"></p><div id="list"></div></main>
+<script>
+const D=[[1, "DELTA GALIL U.S.A. INC."], [2, "LAMOUR INTERNATIONAL"], [3, "RUSSELL-NEWMAN-ST.EVE"], [4, "ARIELA-ALPHA INTERNATIONAL,LLC."], [5, "H&M HENNES & MAURITZ AB,"], [6, "TESCO INTERNATIONAL SOURCING LTD."], [8, "PARIS GENEVE INC"], [9, "LIME LITE COMFORTS LTD."], [10, "AB LINDEX"], [11, "TERRAMAR SPORTS INC."], [13, "DIRECT SOURCING SOLUTION INC."], [14, "C & A BUYING KG"], [15, "NKD VERTRIEBS GMBH"], [16, "BRANDELLA PTY LTD."], [17, "ADMINISTRATION LVER INC."], [18, "LOBLAWS INC."], [19, "BL INTIMATES"], [20, "SUN FORTUNE LIMITED."], [21, "SARAMAX APPAREL GROUP INC."], [22, "DELTA GALIL EUROPE LTD"], [23, "MAIDENFORM INC."], [24, "KAPPAHL AB PURCHASING DEPT."], [25, "LOBLAWS INC."], [26, "GRUPPO COIN SPA"], [27, "AK-PAC RICCI"], [29, "Four H Fashions Ltd"], [30, "Four H Intimates Ltd."], [31, "Belamy Textiles Ltd."], [32, "Cherry Field"], [33, "Hunkemoller"], [34, "OVIESSE S.P.A - ITALY"], [35, "OBS (Oriental Buying Services LTD.)"], [36, "Celio INTERNATIONAL SA"], [37, "Li & Fung (Bangladesh) Ltd."], [38, "Groupe Dynamite"], [39, "Buyer Code 14"], [40, "Mother Care"], [41, "Parasuco"], [42, "Cubus"], [43, "Dunnes"], [44, "Next"], [45, "Oysho Espana S.A"], [47, "Point Zero"], [49, "GROUPPOCOIN S.P.A ITALY"], [50, "KOMAR INTIMATES LLC"], [51, "Matalan Retail Ltd."], [52, "ST EVE KOMAR ACQUISITION LLC"], [53, "Comercializadora Mexico Americana"], [54, "Rock Fit LLC"], [55, "Sainsburys Supermarkets Ltd."], [56, "BENISTI"], [57, "TARGET AUSTRALIA PTY LTD."], [58, "Dream Wear Inc."], [59, "Carrefour Global Sourcing Asia Ltd."], [60, "Warnaco Global Sourcing Ltd."], [61, "GEORGE (ASDA)"], [62, "ALAMODE APPARELS LTD."], [63, "BADGETEX APPARELS LTD"], [64, "DIVINE DESIGN LTD."], [65, "FOUR H COMPOSITE LTD."], [66, "FOUR H DYEING & PRINTING LTD."], [67, "FOUR H KNITTEX LTD."], [68, "FOUR H LINGERIE LTD."], [69, "INTIMATES EIASTIC INDUSTRIES LTD."], [70, "ISLAM PACK & ACCESSORIES LTD"], [71, "Nafisa Apparels Limited"], [72, "ETAM LINGERIE"], [73, "Primark"], [74, "PVH FAR EAST LTD."], [75, "Divine design ltd."], [76, "Wal-Mart Canada"], [77, "Hanesbrands Inc."], [78, "Four H Dyeing & Printing Ltd"], [79, "TEDDY S.P.A"], [80, "Concord Ventures Exports LLC (Max)"], [81, "Four H Apparels Limited"], [82, "Vandale Industries"], [83, "FOREVER 21 INC."], [84, "J.C Penney"], [85, "Rosin Import Export Co.Ltd."], [86, "Trinity Apparel LLC."], [87, "Nortex & Sinclair LP"], [88, "Asia Excel Trading Limited."], [89, "LPP S.A."], [90, "Charm Fashion LLC"], [91, "M/S. Charm Fashion"], [92, "CREATIVE LINGERIE."], [93, "Lidl Hong Kong Limited."], [94, "C&A Fashion Limited."], [97, "Sea Blue Textile (Garment Div)."], [98, "EL CORTE INGLES S.A. LIAISON."], [99, "Chittagong Asian Apparels Limited"], [100, "TK MAX (UK)."], [101, "Kmart Corporation."], [102, "Asian Apparels Ltd."], [103, "TUK TUK."], [104, "Hop Lun (HK) Limited."], [105, "Dressmann"], [106, "YamamaY Inticom SPA."], [107, "L.ten Cate B.V."], [108, "PVH CORP."], [109, "Bikbok."], [110, "Marks And Spencer Plc."], [111, "Okaidi & Obaibi."], [112, "VARNER IBRAHIMOVIC AB (A-Z)."], [113, "Pure And Happy LLC."], [114, "Avenger Textiles Ltd."], [115, "Mingalar Sumbiri Garment Co.Ltd."], [116, "Poco Loco Svenska AB."], [117, "JCorp Inc."], [118, "ORIENTAL JADE TRADING PTE.LTD."], [119, "ARDENE."], [120, "Divine Intimates Ltd."], [121, "Trinity Apparels Limited."], [122, "TEXPORT."], [123, "Rotterdam."], [124, "Trinity Far East Ltd."], [125, "COTTON ON BODY."], [126, "Carter's Global Sourcing."], [127, "Excel Global Fashion Limited."], [128, "Wolf Lingerie."], [129, "Auchan International Dhaka."], [130, "LEA TRADE FINANCE (Vertbaudet)"], [131, "PAUL SMITH."], [132, "YOUNG BRAND APPAREL PVT LTD."], [133, "MIES International Ltd."], [134, "NATUBINI GMBH."], [135, "LF Logistics."], [136, "Hop Lun International Fashion Limited."], [137, "SJ Knitting."], [138, "JSC LAUMA LINGERIE."], [139, "Marquise."], [140, "F&J Trading INC."], [141, "JV ''MILAVITSA'' CJSC."], [142, "Acorn Apparel (HK) Ltd."], [143, "VERTBAUDET."], [144, "Tex-ass Textilvertriebs GmbH."], [145, "Woolworth."], [146, "MANGO."], [147, "EMC DISTRIBUTION LIMITED (MONOPRIX)"], [148, "PT.SUMBER BINTANG REJEKI."], [149, "SHINGSUNG TONGSANG CO.LTD."], [150, "THE CHILDRENS PLACE"], [151, "Hanes Australia Pty Ltd."], [152, "Hanes Europe-HEI"], [153, "Crew Clothing Company."], [154, "INTIMATE APPARELS LTD."], [155, "JUNKYARD"], [156, "ITX TRADING S.A"], [157, "MONDOL INTIMATES LTD"], [158, "NUR DIE GERMANY GMBH"], [159, "LC WAIKIKI MAGAZACILIK"], [160, "SKI ESSENTIAL LLC"], [161, "Felix Fashions Ltd."], [162, "THE HADDAD APPAREL GROUP LTD."], [163, "MONICA AND ANDY"], [164, "CHATEAU BODYWEAR INC"], [165, "Pentland Speedo USA Inc"], [166, "GELMART INTERNATIONAL"], [167, "MENS FASHION LTD"], [168, "Champion Europe S.r.l."], [169, "DOMEX [QUANG NAM] CO.LTD"], [170, "Linea Aqua [PVT] Limited."], [171, "UNIVERSAL LINGERIE SOURCING LTD"], [172, "INTIMATE CREATIONS LIMITED"], [173, "REFAT GARMENTS LIMITED"], [174, "Volt Fashion AB"], [175, "Talisman Performance Ltd."], [176, "WEARTEX INTERNATIONAL CO.LTD"]],$=id=>document.getElementById(id),q=$('q');
+const code=n=>'CUS-'+String(n).padStart(6,'0');
+let letter='All',current='';
+function show(x,msg,c){current=x?x[1]:'';$('code').textContent=x?code(x[0]):c||'CUS-000000';
+ $('name').textContent=x?x[1]:msg;$('copy').hidden=!x;$('copy').textContent='Copy name'}
+function render(){const v=q.value.trim().toLowerCase(),m=v.match(/^(?:c(?:u(?:s)?)?)?[\s-]*(\d+)$/);
+ let list=D;
+ if(m){const n=+m[1];list=D.filter(x=>x[0]===n)}
+ else if(v)list=D.filter(x=>x[1].toLowerCase().includes(v));
+ else if(letter!=='All')list=D.filter(x=>x[1][0].toUpperCase()===letter);
+ if(!v)show(null,'Enter a number to see the company');
+ else if(list.length)show(list[0]);
+ else show(null,'No company found',m?code(+m[1]):'No match');
+ $('az').hidden=!!v;$('count').textContent=list.length+(list.length===1?' company':' companies');
+ $('list').replaceChildren(...list.map(x=>{const b=document.createElement('button'),s=document.createElement('span');
+  b.type='button';s.textContent=code(x[0]);b.append(s,x[1]);
+  b.onclick=()=>{show(x);$('tag').scrollIntoView({block:'nearest'})};return b}))}
+['All',...[...new Set(D.map(x=>x[1][0].toUpperCase()))].sort()].forEach(l=>{const b=document.createElement('button');
+ b.type='button';b.textContent=l;b.setAttribute('aria-pressed',l===letter);
+ b.onclick=()=>{letter=l;[...$('az').children].forEach(c=>c.setAttribute('aria-pressed',c===b));render()};$('az').append(b)});
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(current);$('copy').textContent='Copied'}catch(e){$('copy').textContent='Select the name to copy'}};
+$('total').textContent=D.length+' buyers. Type just the number, like 10, or part of a name.';
+q.oninput=render;render();
+</script></body></html>
